@@ -1,0 +1,1 @@
+/usr/bin/c++  -arch arm64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/raksamp_client.dir/client/src/minimal_main_unix.cpp.o CMakeFiles/raksamp_client.dir/client/src/netgame_unix.cpp.o CMakeFiles/raksamp_client.dir/client/src/xmlsets_unix.cpp.o -o raksamp_client  raknet/libRakNet.a

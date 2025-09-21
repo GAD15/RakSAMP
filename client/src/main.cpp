@@ -2,7 +2,11 @@
 	Updated to 0.3.7 by P3ti
 */
 
+#ifdef _WIN32
 #include "main.h"
+#else
+#include "main_unix.h"
+#endif
 
 RakClientInterface *pRakClient = NULL;
 int iAreWeConnected = 0, iConnectionRequested = 0, iSpawned = 0, iGameInited = 0, iSpawnsAvailable = 0;

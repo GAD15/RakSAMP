@@ -409,7 +409,7 @@ private:
 	int GetFreeOtherClientIndex( void );
 	RakNet::BitStream password;
 	
-	struct OtherClientsStruct
+struct OtherClientsStruct
 	{
 		///The id of the other player 
 		
@@ -422,10 +422,8 @@ private:
 		RakNet::BitStream staticData;
 		///Tel whether the remote client is active or not 
 		
-		bool isActive;
-	}
-	
-	otherClients[ 32 ];
+	bool isActive;
+	} otherClients[32];
 	unsigned int seed;
 	unsigned int nextSeed;
 	RakNetTime nextSeedUpdate;

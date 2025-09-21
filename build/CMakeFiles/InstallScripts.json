@@ -1,0 +1,8 @@
+{
+	"InstallScripts" : 
+	[
+		"/Users/gadcpp/Documents/GitHub/RakSAMP/build/cmake_install.cmake",
+		"/Users/gadcpp/Documents/GitHub/RakSAMP/build/raknet/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

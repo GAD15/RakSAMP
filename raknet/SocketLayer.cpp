@@ -414,26 +414,9 @@ int SocketLayer::RecvFrom( const SOCKET s, RakPeer *rakPeer, int *errorCode )
 
 	if ( len != SOCKET_ERROR )
 	{
-#ifndef RAKSAMP_CLIENT
-		if(*reinterpret_cast<DWORD *>(data) == 'PMAS')
-		{
-			handleQueries(s, len2, sa, data);
-			return 1;
-		}
-
-		unKyretardizeDatagram((unsigned char *)data, len, iPort, 0);
-
-#else
-
-#endif
-
 		unsigned short portnum;
 		portnum = ntohs( sa.sin_port );
-#ifndef RAKSAMP_CLIENT
-		ProcessNetworkPacket( sa.sin_addr.s_addr, portnum, (char *)decrBuffer, len - 1, rakPeer );
-#else
 		ProcessNetworkPacket( sa.sin_addr.s_addr, portnum, data, len, rakPeer );
-#endif
 		return 1;
 	}
 	else
@@ -499,19 +482,10 @@ int SocketLayer::SendTo( SOCKET s, const char *data, int length, unsigned int bi
 	sa.sin_addr.s_addr = binaryAddress;
 	sa.sin_family = AF_INET;
 
-#ifdef RAKSAMP_CLIENT
-
-	kyretardizeDatagram((unsigned char *)data, length, port, 0);
-
-#endif
 	do
 	{
 		// TODO - use WSASendTo which is faster.
-#ifdef RAKSAMP_CLIENT
-		len = sendto( s, (char *)encrBuffer, length + 1, 0, ( const sockaddr* ) & sa, sizeof( struct sockaddr_in ) );
-#else
 		len = sendto( s, (char *)data, length, 0, ( const sockaddr* ) & sa, sizeof( struct sockaddr_in ) );
-#endif
 	}
 	while ( len == 0 );
 

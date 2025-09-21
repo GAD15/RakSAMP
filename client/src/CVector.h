@@ -17,8 +17,16 @@
 #endif
 
 #include <math.h>
+#include <cmath>
 
 #define FLOAT_EPSILON 0.0001f
+
+#ifdef _WIN32
+#define IS_FINITE(x) _finite(x)
+#else
+#undef isfinite
+#define IS_FINITE(x) std::isfinite(x)
+#endif
 
 /**
  * CVector Structure used to store a 3D vertex.
@@ -28,7 +36,7 @@ class CVector
 private:
 	bool IsNearZeroFloat( const float param )
 	{
-		if(!isfinite(param))
+if(!IS_FINITE(param))
 			return 1;
 		return (fabs(param) < FLOAT_EPSILON);
 	}

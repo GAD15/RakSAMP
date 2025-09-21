@@ -15,6 +15,7 @@
 /// option) any later version.
 
 #include "RakNetDefines.h"
+#include "network_defs.h"
 #include "RakPeer.h"
 #include "NetworkTypes.h"
 

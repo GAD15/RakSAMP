@@ -17,6 +17,7 @@
 #include "ReliabilityLayer.h"
 #include "GetTime.h"
 #include "SocketLayer.h"
+#include "network_defs.h"
 #include "PluginInterface.h"
 #include "RakAssert.h"
 #include "Rand.h"
